@@ -570,19 +570,31 @@ function build_openjpeg {
 }
 
 function build_libwebp {
-
 	build_libpng
 	build_giflib
 
 	if [ -e libwebp-stamp ]; then return; fi
-    echo "Running build_libwebp"
-	(cd ${LIBWEBP_FNAME} &&
-		./autogen.sh &&
-		./configure --prefix=$BUILD_PREFIX \
-			--enable-libwebpmux \
-			--enable-libwebpdemux &&
-		make &&
-		make install)
+	echo "Running build_libwebp"
+    local cmake=cmake
+	(
+		cd "${LIBWEBP_FNAME}" &&
+		mkdir build &&
+		cd build &&
+		$cmake .. \		
+			-DCMAKE_INSTALL_PREFIX="$BUILD_PREFIX" \
+			-DCMAKE_PREFIX_PATH=${BUILD_PREFIX} \
+			-DCMAKE_INCLUDE_PATH=$BUILD_PREFIX/include \
+            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOSX_DEPLOYMENT_TARGET" \
+            -DCMAKE_OSX_ARCHITECTURES="$CMAKE_OSX_ARCHITECTURES" \
+            -DBUILD_SHARED_LIBS=ON \
+			-DCMAKE_BUILD_TYPE=Release \
+            -DWEBP_BUILD_LIBWEBPMUX=ON \
+			-DWEBP_BUILD_LIBWEBPDEMUX=ON &&
+		$cmake --build . -j$(nproc) &&
+		$cmake --install .)
+	)
+
 	touch libwebp-stamp
 }
 
