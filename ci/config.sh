@@ -378,7 +378,7 @@ ZLIB_FNAME="zlib-${ZLIB_VERSION}"
 ZLIB_SHA256="02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
 fetch_untar $ZLIB_URL ${ZLIB_FNAME}.tar.gz ${ZLIB_SHA256}
 
-ZSTD_URL="https://github.com/facebook/zstd/archive/v${ZSTD_VERSION}.tar.gz"
+ZSTD_URL="https://github.com/meta/zstd/releases/download/v${ZSTD_VERSION}/zstd-${ZSTD_VERSION}.tar.gz"
 ZSTD_FNAME="zstd-${ZSTD_VERSION}"
 ZSTD_SHA256="2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8"
 fetch_untar ${ZSTD_URL} -O ${ZSTD_FNAME}.tar.gz ${ZSTD_SHA256}
