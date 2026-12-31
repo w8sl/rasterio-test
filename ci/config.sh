@@ -313,7 +313,7 @@ LIBAEC_FNAME="libaec-${LIBAEC_VERSION}"
 LIBAEC_SHA256="660dc7cef65e1749a773439e39b25a7a6cee8f4c6d9739409dea037fac8ff4c7"
 fetch_untar ${LIBAEC_URL} -O ${LIBAEC_FNAME}.tar.gz ${LIBAEC_SHA256}
 
-LIBDEFLATE_URL="https://github.com/ebiggers/libdeflate/archive/refs/tags/v${LIBDEFLATE_VERSION}.tar.gz"
+LIBDEFLATE_URL="https://github.com/ebiggers/libdeflate/releases/download/v${LIBDEFLATE_VERSION}/libdeflate-${LIBDEFLATE_VERSION}.tar.gz"
 LIBDEFLATE_FNAME="libdeflate-${LIBDEFLATE_VERSION}"
 LIBDEFLATE_SHA256="fd87458fadf2cbac51d66762c81f41ed7c7a2bb42047f3c4e6cb74675bae9c72"
 fetch_untar ${LIBDEFLATE_URL} -O ${LIBDEFLATE_FNAME}.tar.gz ${LIBDEFLATE_SHA256}
