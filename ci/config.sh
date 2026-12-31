@@ -1,28 +1,28 @@
-PROJ_VERSION=9.8.1
-SQLITE_VERSION=3530100
-OPENSSL_VERSION=3.6.2
-CURL_VERSION=8.20.0
-ZLIB_VERSION=1.3.2
-TIFF_VERSION=4.7.1
-NGHTTP2_VERSION=1.69.0
-LERC_VERSION=4.0.0
+PROJ_VERSION=9.9.1
+SQLITE_VERSION=3550000
+OPENSSL_VERSION=4.1.1
+CURL_VERSION=8.24.0
+ZLIB_VERSION=1.4
+TIFF_VERSION=4.7.2
+NGHTTP2_VERSION=1.72.0
+LERC_VERSION=4.3.1
 LIBWEBP_VERSION=1.6.0
-ZSTD_VERSION=1.5.7
-LIBPNG_VERSION=1.6.58
+ZSTD_VERSION=1.6.0
+LIBPNG_VERSION=1.6.59
 OPENJPEG_VERSION=2.5.4
 GIFLIB_VERSION=5.2.2
-JSONC_VERSION=0.18
-XZ_VERSION=5.8.3
-LCMS2_VERSION=2.17
-HDF5_VERSION=2.2.0
-LIBAEC_VERSION=1.1.7
+JSONC_VERSION=0.19
+XZ_VERSION=5.8.5
+LCMS2_VERSION=2.20
+HDF5_VERSION=2.3.1
+LIBAEC_VERSION=1.1.8
 NETCDF_VERSION=4.10.1
-GEOS_VERSION=3.14.1
-BLOSC_VERSION=1.21.6
-PCRE_VERSION=10.47
-EXPAT_VERSION=2.8.5
-LIBDEFLATE_VERSION=1.24
-JPEGTURBO_VERSION=3.1.4
+GEOS_VERSION=3.15.1
+BLOSC_VERSION=1.21.7
+PCRE_VERSION=10.50
+EXPAT_VERSION=2.11.0
+LIBDEFLATE_VERSION=1.27
+JPEGTURBO_VERSION=3.2.2
 
 BUILD_PREFIX="${BUILD_PREFIX:-/usr/local}"
 
@@ -255,7 +255,7 @@ fetch_untar ${BLOSC_URL} -O ${BLOSC_FNAME}.tar.gz
 
 CURL_URL="https://curl.se/download/curl-${CURL_VERSION}.tar.gz"
 CURL_FNAME="curl-${CURL_VERSION}"
-CURL_SHA256="fc5819cad3f9f5482669adcdc49a782c15f36d2a0715b395b06d9173593d2dc0"
+CURL_SHA256="879678355aba249bff88332d297dae28c606dbd435720faa52d166c2abf15ef4"
 fetch_untar ${CURL_URL} ${CURL_FNAME}.tar.gz ${CURL_SHA256}
 
 if [ -n "$IS_MACOS" ]; then
@@ -282,7 +282,7 @@ fetch_untar ${GEOS_URL} ${GEOS_FNAME}.tar.bz2
 
 HDF5_URL=https://github.com/HDFGroup/hdf5/releases/download/${HDF5_VERSION}/hdf5-${HDF5_VERSION}.tar.gz
 HDF5_FNAME="hdf5-${HDF5_VERSION}"
-HDF5_SHA256="1a1ab8209b35586fbc1aa279ba76d102130b95badcb20ca329587219112d8c16"
+HDF5_SHA256="83775fe2e37f50d49ad4b18a60a86158fe2641b2473cb209206f8da042aa86bc"
 fetch_untar ${HDF5_URL} ${HDF5_FNAME}.tar.gz ${HDF5_SHA256}
 
 JPEGTURBO_URL="https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/${JPEGTURBO_VERSION}/libjpeg-turbo-${JPEGTURBO_VERSION}.tar.gz"
@@ -331,7 +331,7 @@ fetch_untar ${OPENJPEG_URL} -O ${OPENJPEG_FNAME}.tar.gz
 
 OPENSSL_URL="https://github.com/openssl/openssl/releases/download/openssl-$OPENSSL_VERSION/openssl-$OPENSSL_VERSION.tar.gz"
 OPENSSL_FNAME="openssl-${OPENSSL_VERSION}"
-OPENSSL_SHA256="aaf51a1fe064384f811daeaeb4ec4dce7340ec8bd893027eee676af31e83a04f"
+OPENSSL_SHA256="cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62"
 fetch_untar ${OPENSSL_URL} ${OPENSSL_FNAME}.tar.gz ${OPENSSL_SHA256}
 
 PCRE2_URL="https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${PCRE_VERSION}/pcre2-${PCRE_VERSION}.tar.bz2"
@@ -340,7 +340,8 @@ fetch_untar $PCRE2_URL ${PCRE2_FNAME}.tar.bz2
 
 PROJ_URL="https://download.osgeo.org/proj/proj-${PROJ_VERSION}.tar.gz"
 PROJ_FNAME="proj-${PROJ_VERSION}"
-fetch_untar ${PROJ_URL} ${PROJ_FNAME}.tar.gz
+PROJ_SHA256="26b62002f5ab5c8b0ea77172b7dcff32e01a69b080e473f3a3b8bf2de5e23fc6"
+fetch_untar ${PROJ_URL} ${PROJ_FNAME}.tar.gz ${PROJ_SHA256}
 
 SQLITE_URL="https://www.sqlite.org/2026/sqlite-autoconf-${SQLITE_VERSION}.tar.gz"
 SQLITE_FNAME="sqlite-autoconf-${SQLITE_VERSION}"
@@ -350,14 +351,14 @@ TIFF_URL="https://download.osgeo.org/libtiff/tiff-${TIFF_VERSION}.tar.gz"
 TIFF_FNAME="tiff-${TIFF_VERSION}"
 fetch_untar ${TIFF_URL} ${TIFF_FNAME}.tar.gz
 
-XZ_URL="https://tukaani.org/xz/xz-${XZ_VERSION}.tar.gz"
+XZ_URL="https://github.com/tukaani-project/xz/releases/download/v${XZ_VERSION}/xz-${XZ_VERSION}.tar.gz"
 XZ_FNAME="xz-${XZ_VERSION}"
-XZ_SHA256="3d3a1b973af218114f4f889bbaa2f4c037deaae0c8e815eec381c3d546b974a0"
+XZ_SHA256="7393bd41ebac79c9817547f27b599a55db5574978f5902453f5a9e6665fec789"
 fetch_untar ${XZ_URL} ${XZ_FNAME}.tar.gz ${XZ_SHA256}
 
 ZLIB_URL="https://github.com/madler/zlib/releases/download/v$ZLIB_VERSION/zlib-$ZLIB_VERSION.tar.gz"
 ZLIB_FNAME="zlib-${ZLIB_VERSION}"
-ZLIB_SHA256="bb329a0a2cd0274d05519d61c667c062e06990d72e125ee2dfa8de64f0119d16"
+ZLIB_SHA256="02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584"
 fetch_untar $ZLIB_URL ${ZLIB_FNAME}.tar.gz ${ZLIB_SHA256}
 
 ZSTD_URL="https://github.com/facebook/zstd/archive/v${ZSTD_VERSION}.tar.gz"
@@ -570,30 +571,19 @@ function build_openjpeg {
 }
 
 function build_libwebp {
+
 	build_libpng
 	build_giflib
 
 	if [ -e libwebp-stamp ]; then return; fi
-	echo "Running build_libwebp"
-    local cmake=cmake
-	(
-		cd "${LIBWEBP_FNAME}" &&
-		mkdir build &&
-		cd build &&
-		$cmake .. \		
-			-DCMAKE_INSTALL_PREFIX=$BUILD_PREFIX \
-			-DCMAKE_PREFIX_PATH=${BUILD_PREFIX} \
-			-DCMAKE_INCLUDE_PATH=$BUILD_PREFIX/include \
-            -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
-            -DCMAKE_OSX_DEPLOYMENT_TARGET="$MACOSX_DEPLOYMENT_TARGET" \
-            -DCMAKE_OSX_ARCHITECTURES="$CMAKE_OSX_ARCHITECTURES" \
-            -DBUILD_SHARED_LIBS=ON \
-			-DCMAKE_BUILD_TYPE=Release \
-            -DWEBP_BUILD_LIBWEBPMUX=ON \
-			-DWEBP_BUILD_LIBWEBPDEMUX=ON &&
-		$cmake --build . -j$(nproc) &&
-		$cmake --install .)
-
+    echo "Running build_libwebp"
+	(cd ${LIBWEBP_FNAME} &&
+		./autogen.sh &&
+		./configure --prefix=$BUILD_PREFIX \
+			--enable-libwebpmux \
+			--enable-libwebpdemux &&
+		make &&
+		make install)
 	touch libwebp-stamp
 }
 
