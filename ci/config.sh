@@ -593,7 +593,6 @@ function build_libwebp {
 			-DWEBP_BUILD_LIBWEBPDEMUX=ON &&
 		$cmake --build . -j$(nproc) &&
 		$cmake --install .)
-	)
 
 	touch libwebp-stamp
 }
