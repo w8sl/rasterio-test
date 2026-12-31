@@ -581,7 +581,7 @@ function build_libwebp {
 		mkdir build &&
 		cd build &&
 		$cmake .. \		
-			-DCMAKE_INSTALL_PREFIX="$BUILD_PREFIX" \
+			-DCMAKE_INSTALL_PREFIX=$BUILD_PREFIX \
 			-DCMAKE_PREFIX_PATH=${BUILD_PREFIX} \
 			-DCMAKE_INCLUDE_PATH=$BUILD_PREFIX/include \
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
