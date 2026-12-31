@@ -251,7 +251,8 @@ fi
 
 BLOSC_URL="https://github.com/Blosc/c-blosc/archive/refs/tags/v${BLOSC_VERSION}.tar.gz"
 BLOSC_FNAME="c-blosc-${BLOSC_VERSION}"
-fetch_untar ${BLOSC_URL} -O ${BLOSC_FNAME}.tar.gz
+BLOSC_SHA256="3c81252accfeeabd236fa219a8bf564c4feed9feb7a3291c227b03a00adb976f"
+fetch_untar ${BLOSC_URL} -O ${BLOSC_FNAME}.tar.gz ${BLOSC_SHA256}
 
 CURL_URL="https://curl.se/download/curl-${CURL_VERSION}.tar.gz"
 CURL_FNAME="curl-${CURL_VERSION}"
@@ -264,7 +265,8 @@ else
 	EXPAT_VERSION_UNDERSCORED="${EXPAT_VERSION//./_}"
 	EXPAT_URL="https://github.com/libexpat/libexpat/releases/download/R_${EXPAT_VERSION_UNDERSCORED}/expat-${EXPAT_VERSION}.tar.bz2"
 	EXPAT_FNAME="expat-${EXPAT_VERSION}"
-	fetch_untar ${EXPAT_URL} ${EXPAT_FNAME}.tar.bz2
+	EXPAT_SHA256="e4fad0deffe151dbb4ba23226211a4c607765bebfbe02772db3644a928482777"
+	fetch_untar ${EXPAT_URL} ${EXPAT_FNAME}.tar.bz2 ${EXPAT_SHA256}
 fi
 
 GDAL_URL="https://download.osgeo.org/gdal/${GDAL_VERSION}/gdal-${GDAL_VERSION}.tar.gz"
@@ -278,7 +280,8 @@ fetch_untar ${GIFLIB_URL} -O ${GIFLIB_FNAME}.tar.gz ${GIFLIB_SHA256}
 
 GEOS_URL="https://download.osgeo.org/geos/geos-${GEOS_VERSION}.tar.bz2"
 GEOS_FNAME="geos-${GEOS_VERSION}"
-fetch_untar ${GEOS_URL} ${GEOS_FNAME}.tar.bz2
+GEOS_SHA256="8eb6dc2ea78b00c2f5109c6b0dba9e028c60bad42d7b1b0cc9952b12dc71f571"
+fetch_untar ${GEOS_URL} ${GEOS_FNAME}.tar.bz2 ${GEOS_SHA256}
 
 HDF5_URL=https://github.com/HDFGroup/hdf5/releases/download/${HDF5_VERSION}/hdf5-${HDF5_VERSION}.tar.gz
 HDF5_FNAME="hdf5-${HDF5_VERSION}"
@@ -287,47 +290,58 @@ fetch_untar ${HDF5_URL} ${HDF5_FNAME}.tar.gz ${HDF5_SHA256}
 
 JPEGTURBO_URL="https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/${JPEGTURBO_VERSION}/libjpeg-turbo-${JPEGTURBO_VERSION}.tar.gz"
 JPEGTURBO_FNAME="libjpeg-turbo-${JPEGTURBO_VERSION}"
-fetch_untar ${JPEGTURBO_URL} ${JPEGTURBO_FNAME}.tar.gz
+JPEGTURBO_SHA256="6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a"
+fetch_untar ${JPEGTURBO_URL} ${JPEGTURBO_FNAME}.tar.gz ${JPEGTURBO_SHA256}
 
 JSONC_URL="https://s3.amazonaws.com/json-c_releases/releases/json-c-${JSONC_VERSION}.tar.gz"
 JSONC_FNAME="json-c-${JSONC_VERSION}"
-fetch_untar ${JSONC_URL} ${JSONC_FNAME}.tar.gz
+JSONC_SHA256="37ad0249902e301bd9052bf712e511fcc6acff4ecaad4b5900aad9ce564e26de"
+fetch_untar ${JSONC_URL} ${JSONC_FNAME}.tar.gz ${JSONC_SHA256}
 
 LCMS2_URL="https://github.com/mm2/Little-CMS/releases/download/lcms${LCMS2_VERSION}/lcms2-${LCMS2_VERSION}.tar.gz"
 LCMS2_FNAME="lcms2-${LCMS2_VERSION}"
-fetch_untar ${LCMS2_URL} ${LCMS2_FNAME}.tar.gz
+LCMS2_SHA256="18ff5504fa9cc8a2b1f3591180d90ead16c8a2ea78e530523b46eab70e1ca6b9"
+fetch_untar ${LCMS2_URL} ${LCMS2_FNAME}.tar.gz ${LCMS2_SHA256}
 
 LERC_URL="https://github.com/Esri/lerc/archive/refs/tags/v${LERC_VERSION}.tar.gz"
 LERC_FNAME="lerc-${LERC_VERSION}"
-fetch_untar ${LERC_URL} -O ${LERC_FNAME}.tar.gz
+LERC_SHA256="38daedd29f8ad4648fe7176a5a0a846b6b9472d26ada08c626dde899cece0806"
+fetch_untar ${LERC_URL} -O ${LERC_FNAME}.tar.gz ${LERC_SHA256}
 
 LIBAEC_URL="https://github.com/MathisRosenhauer/libaec/releases/download/v${LIBAEC_VERSION}/libaec-${LIBAEC_VERSION}.tar.gz"
 LIBAEC_FNAME="libaec-${LIBAEC_VERSION}"
-fetch_untar ${LIBAEC_URL} -O ${LIBAEC_FNAME}.tar.gz
+LIBAEC_SHA256="660dc7cef65e1749a773439e39b25a7a6cee8f4c6d9739409dea037fac8ff4c7"
+fetch_untar ${LIBAEC_URL} -O ${LIBAEC_FNAME}.tar.gz ${LIBAEC_SHA256}
 
 LIBDEFLATE_URL="https://github.com/ebiggers/libdeflate/archive/refs/tags/v${LIBDEFLATE_VERSION}.tar.gz"
 LIBDEFLATE_FNAME="libdeflate-${LIBDEFLATE_VERSION}"
-fetch_untar ${LIBDEFLATE_URL} -O ${LIBDEFLATE_FNAME}.tar.gz
+LIBDEFLATE_SHA256="fd87458fadf2cbac51d66762c81f41ed7c7a2bb42047f3c4e6cb74675bae9c72"
+fetch_untar ${LIBDEFLATE_URL} -O ${LIBDEFLATE_FNAME}.tar.gz ${LIBDEFLATE_SHA256}
 
 LIBPNG_URL="https://github.com/pnggroup/libpng/archive/refs/tags/v${LIBPNG_VERSION}.tar.gz"
 LIBPNG_FNAME="libpng-${LIBPNG_VERSION}"
-fetch_untar ${LIBPNG_URL} -O ${LIBPNG_FNAME}.tar.gz
+LIBPNG_SHA256="2540302a1844ad2b2b501977abecfa850f265f97b78f065a712ab4074a89f5b5"
+fetch_untar ${LIBPNG_URL} -O ${LIBPNG_FNAME}.tar.gz ${LIBPNG_SHA256}
 
 LIBWEBP_URL="https://github.com/webmproject/libwebp/archive/refs/tags/v$LIBWEBP_VERSION.tar.gz"
 LIBWEBP_FNAME="libwebp-${LIBWEBP_VERSION}"
-fetch_untar ${LIBWEBP_URL} -O ${LIBWEBP_FNAME}.tar.gz
+LIBWEBP_SHA256="93a852c2b3efafee3723efd4636de855b46f9fe1efddd607e1f42f60fc8f2136"
+fetch_untar ${LIBWEBP_URL} -O ${LIBWEBP_FNAME}.tar.gz ${LIBWEBP_SHA256}
 
 NETCDF_URL="https://github.com/Unidata/netcdf-c/archive/refs/tags/v${NETCDF_VERSION}.tar.gz"
 NETCDF_FNAME="netcdf-c-${NETCDF_VERSION}"
-fetch_untar ${NETCDF_URL} -O ${NETCDF_FNAME}.tar.gz
+NETCDF_SHA256="33c27231c478c3b35da7c7758fbdd02da1fe407abcb16ddfe195f69d164f930d"
+fetch_untar ${NETCDF_URL} -O ${NETCDF_FNAME}.tar.gz ${NETCDF_SHA256}
 
 NGHTTP2_URL="https://github.com/nghttp2/nghttp2/releases/download/v${NGHTTP2_VERSION}/nghttp2-${NGHTTP2_VERSION}.tar.gz"
 NGHTTP2_FNAME="nghttp2-${NGHTTP2_VERSION}"
-fetch_untar ${NGHTTP2_URL} ${NGHTTP2_FNAME}.tar.gz
+NGHTTP2_SHA256="443b05d6cae9ffe934257d350c6fb93a68d0a082503f09030a08f4b32d798dcd"
+fetch_untar ${NGHTTP2_URL} ${NGHTTP2_FNAME}.tar.gz ${NGHTTP2_SHA256}
 
 OPENJPEG_URL="https://github.com/uclouvain/openjpeg/archive/refs/tags/v${OPENJPEG_VERSION}.tar.gz"
 OPENJPEG_FNAME="openjpeg-${OPENJPEG_VERSION}"
-fetch_untar ${OPENJPEG_URL} -O ${OPENJPEG_FNAME}.tar.gz
+OPENJPEG_SHA256="a695fbe19c0165f295a8531b1e4e855cd94d0875d2f88ec4b61080677e27188a"
+fetch_untar ${OPENJPEG_URL} -O ${OPENJPEG_FNAME}.tar.gz ${OPENJPEG_SHA256}
 
 OPENSSL_URL="https://github.com/openssl/openssl/releases/download/openssl-$OPENSSL_VERSION/openssl-$OPENSSL_VERSION.tar.gz"
 OPENSSL_FNAME="openssl-${OPENSSL_VERSION}"
@@ -336,7 +350,8 @@ fetch_untar ${OPENSSL_URL} ${OPENSSL_FNAME}.tar.gz ${OPENSSL_SHA256}
 
 PCRE2_URL="https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${PCRE_VERSION}/pcre2-${PCRE_VERSION}.tar.bz2"
 PCRE2_FNAME="pcre2-${PCRE_VERSION}"
-fetch_untar $PCRE2_URL ${PCRE2_FNAME}.tar.bz2
+PCRE2_SHA256="7fab184d17d8f24f52deb4eb3782af7484541913cbc75295c5d292b1cf9e1a1d"
+fetch_untar $PCRE2_URL ${PCRE2_FNAME}.tar.bz2 ${PCRE2_SHA256}
 
 PROJ_URL="https://download.osgeo.org/proj/proj-${PROJ_VERSION}.tar.gz"
 PROJ_FNAME="proj-${PROJ_VERSION}"
@@ -345,11 +360,13 @@ fetch_untar ${PROJ_URL} ${PROJ_FNAME}.tar.gz ${PROJ_SHA256}
 
 SQLITE_URL="https://www.sqlite.org/2026/sqlite-autoconf-${SQLITE_VERSION}.tar.gz"
 SQLITE_FNAME="sqlite-autoconf-${SQLITE_VERSION}"
-fetch_untar ${SQLITE_URL} ${SQLITE_FNAME}.tar.gz
+SQLITE_SHA256="1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8"
+fetch_untar ${SQLITE_URL} ${SQLITE_FNAME}.tar.gz ${SQLITE_SHA256}
 
 TIFF_URL="https://download.osgeo.org/libtiff/tiff-${TIFF_VERSION}.tar.gz"
 TIFF_FNAME="tiff-${TIFF_VERSION}"
-fetch_untar ${TIFF_URL} ${TIFF_FNAME}.tar.gz
+TIFF_SHA256="672bd7d10aee4606171afb864f3570b83340f6a33e2c186dc0512f7145ffdf6a"
+fetch_untar ${TIFF_URL} ${TIFF_FNAME}.tar.gz ${TIFF_SHA256}
 
 XZ_URL="https://github.com/tukaani-project/xz/releases/download/v${XZ_VERSION}/xz-${XZ_VERSION}.tar.gz"
 XZ_FNAME="xz-${XZ_VERSION}"
@@ -363,7 +380,8 @@ fetch_untar $ZLIB_URL ${ZLIB_FNAME}.tar.gz ${ZLIB_SHA256}
 
 ZSTD_URL="https://github.com/facebook/zstd/archive/v${ZSTD_VERSION}.tar.gz"
 ZSTD_FNAME="zstd-${ZSTD_VERSION}"
-fetch_untar ${ZSTD_URL} -O ${ZSTD_FNAME}.tar.gz
+ZSTD_SHA256="2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8"
+fetch_untar ${ZSTD_URL} -O ${ZSTD_FNAME}.tar.gz ${ZSTD_SHA256}
 
 
 echo "Compiling libraries ..."
