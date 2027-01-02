@@ -146,5 +146,3 @@ ignore = [
 
 [tool.setuptools.package-data]
 rasterio = ["dependency-lock.tsv"]
-
-
