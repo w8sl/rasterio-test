@@ -143,3 +143,8 @@ ignore = [
 "rasterio/__init__.py" = ["F401"]
 "rasterio/path.py" = ["F401"]
 "**/tests/*" = ["E402"]
+
+[tool.setuptools.package-data]
+rasterio = ["dependency-lock.tsv"]
+
+
